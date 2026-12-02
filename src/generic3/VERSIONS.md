@@ -5,6 +5,12 @@ Change Summary for this chart.
 Newer versions are all backward-compatible.
 
 
+### 0.5.14 (2026-12-02)
+- add `cloudsqlProxy.preStopSleepSeconds` (default 0, off): a native `preStop` sleep on the
+  cloudsql-proxy sidecar. The proxy exits at once on SIGTERM while the app keeps serving, so
+  every request in a stopping pod fails to reach the database (lomis-drive prod: `/health` 500s
+  on every rollout, DEVOPS-638). Needs Kubernetes 1.34+; the proxy image has no shell.
+
 ### 0.5.13 (2026-11-17)
 - nginx sidecar image is now `nginx.image.{repository,tag,pullPolicy}` instead of a
   hardcoded `nginx:stable-alpine`. Default is pinned by digest to the image the floating
