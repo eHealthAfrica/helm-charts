@@ -207,6 +207,10 @@ url:
 
 gcp: true
 
+cloudsqlProxy:
+  # keep the proxy up this long after the pod starts stopping, so the app can still reach the db
+  preStopSleepSeconds: 0
+
 image:
   repository:
   tag:

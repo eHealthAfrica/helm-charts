@@ -102,6 +102,12 @@ spec:
         command: ["/cloud_sql_proxy",
                   "-instances={{ .Values.database.instance }}=tcp:{{ .Values.app.db.port }}",
                   "-credential_file=/secrets/cloudsql/credentials.json"]
+        {{- if .Values.cloudsqlProxy.preStopSleepSeconds }}
+        lifecycle:
+          preStop:
+            sleep:
+              seconds: {{ .Values.cloudsqlProxy.preStopSleepSeconds }}
+        {{- end }}
         volumeMounts:
           - name: cloudsql-instance-credentials
             mountPath: /secrets/cloudsql
